@@ -1,5 +1,9 @@
-// script.js - hecho por Kevin
-// pide los numeros y calcula.
+// script.js - hecho por Kevin y Santi
+// Kevin: pide los numeros y calcula.
+// Santi: muestra el resultado y conecta el boton.
+
+const boto = document.getElementById("boto");
+const missatge = document.getElementById("missatge");
 
 function calcular() {
   let num1 = parseFloat(prompt("Primer numero:"));
@@ -10,6 +14,7 @@ function calcular() {
   console.log("operacion:", op);
 
   if (isNaN(num1) || isNaN(num2)) {
+    missatge.textContent = "Error: pon numeros validos";
     return;
   }
 
@@ -30,4 +35,7 @@ function calcular() {
   }
 
   console.log("resultado:", resultado);
+  missatge.textContent = num1 + " " + op + " " + num2 + " = " + resultado;
 }
+
+boto.addEventListener("click", calcular);
